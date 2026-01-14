@@ -17,3 +17,10 @@ vendor/
 
 # Go workspace file
 go.work
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
