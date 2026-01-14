@@ -1,0 +1,47 @@
+basePath: /
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+  description: ML 모델 메트릭을 수집하고 Prometheus 형식으로 노출하는 익스포터 API
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: ML Metrics Exporter API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      consumes:
+      - application/json
+      description: 서버의 상태를 확인합니다
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 서버 상태 정보
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 헬스체크
+      tags:
+      - health
+  /metrics:
+    get:
+      consumes:
+      - application/json
+      description: Prometheus 형식의 ML 모델 메트릭을 반환합니다
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: Prometheus 형식의 메트릭 데이터
+          schema:
+            type: string
+      summary: Prometheus 메트릭 조회
+      tags:
+      - metrics
+swagger: "2.0"
